@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Website</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        h1, h2, p, ul li {
+            color: #6a0dad;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* Page-specific styles */
+        .page1 h1 { font-size: 3em; margin-bottom: 25px; }
+        .page1 p { font-size: 1.5em; margin-bottom: 30px; }
+        .page1 .button-container { margin-top: 20px; }
+        .page1 .button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin: 0 15px;
+            text-decoration: underline;
+            transition: all 0.3s ease-in-out;
+        }
+        .page1 .yes-button { background-color: transparent; color: #4CAF50; }
+        .page1 .no-button { background-color: transparent; color: #F44336; }
+        .page1 .emoji { font-size: 1.2em; vertical-align: middle; }
+
+        .page2 .emoji { font-size: 4em; margin-bottom: 20px; }
+        .page2 p { font-size: 1.8em; margin-bottom: 30px; }
+        .page2 .next-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            text-decoration: underline;
+            background-color: transparent;
+            color: #4CAF50;
+        }
+
+        .page3 h1 { font-size: 3.5em; }
+        .page3 .emoji { font-size: 4em; margin-bottom: 20px; }
+        .page3 .next-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            text-decoration: underline;
+            background-color: transparent;
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+
+        .page4 .polaroid { width: 180px; height: 200px; background-color: #ffdde1; border: 3px solid #ffb3ba; float: left; margin-right: 30px; box-sizing: border-box; }
+        .page4 .polaroid-footer { text-align: center; margin-top: 15px; font-size: 1.5em; }
+        .page4 p { color: purple; line-height: 1.6; font-size: 1.3em; text-align: justify; }
+        .page4 .note { clear: both; margin-top: 20px; }
+        .page4 .next-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            text-decoration: underline;
+            background-color: transparent;
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+
+        .page5 .video-wrapper { position: relative; padding-bottom: 0; /* Removed padding */ height: auto; overflow: hidden; margin-bottom: 25px; border-radius: 10px; }
+        .page5 .video-wrapper img {
+            /* Removed absolute positioning */
+            width: 100%;
+            height: auto;
+            display: block; /* Ensures the image takes up the full width */
+            border-radius: 10px;
+        }
+        .page5 h2 { color: purple; text-align: center; margin-top: 25px; margin-bottom: 25px; font-size: 2.2em; }
+        .page5 ul { list-style: none; padding-left: 0; margin-bottom: 40px; text-align: left; }
+        .page5 ul li { color: purple; margin-bottom: 15px; position: relative; padding-left: 30px; font-size: 1.3em; }
+        .page5 ul li::before { content: '•'; color: purple; position: absolute; left: 0; font-size: 1.5em; line-height: 1; }
+        .page5 .next-button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            text-decoration: underline;
+            background-color: transparent;
+            color: #4CAF50;
+            margin-top: 20px;
+        }
+
+        .page6 .sunflower-image { width: 110-px; position: absolute; top: 20px; right: 30px; }
+        .page6 p { color: purple; line-height: 1.1; font-size: 1.2em; text-align: justify; }
+        .page6 .unique-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 10px;
+            background-color: #ffb3ba; /* Light pink */
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .page6 .unique-button:hover {
+            background-color: #ff7777; /* Darker pink on hover */
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1 -->
+        <div class="page1">
+            <h1>Hello My Love!</h1>
+            <p>I HAVE A SURPRISE FOR YOU. WANNA SEE IT?</p>
+            <div class="button-container">
+                <button class="button yes-button">Yes! <span class="emoji">😊</span></button>
+                <button class="button no-button">No <span class="emoji">😞</span></button>
+            </div>
+        </div>
+        <!-- Page 2 -->
+        <div class="page2 hidden">
+            <span class="emoji">🥺</span>
+            <p>AWWW.. COME ON, JUST A LITTLE PEEK PLEASE?</p>
+            <button class="button next-button">Okay fine, show me!</button>
+        </div>
+        <!-- Page 3 -->
+        <div class="page3 hidden">
+            <span class="emoji">😊</span>
+            <h1>Yaaayyy!</h1>
+            <button class="button next-button">Continue</button>
+        </div>
+        <!-- Page 4 -->
+        <div class="page4 hidden">
+            <div class="polaroid">
+                <div class="polaroid-footer">
+                    <span style="color: #ff7777;">♥ ♥ ♥</span>
+                </div>
+            </div>
+            <img src= a"https://github.com/catubiganjohndaniel-code/DA/blob/a4bfe83459618f9a2d0829d063bc90eeca5667f2/image1.jpg" lt="image1">
+            <div class="note">
+                <p>My cutie Girl,</p>
+                <p> I just wanted to say that Iwill appreciate you more than words can express. I promise that I always love you every single day....PLSS!!! CONTINUE!!!💌✨</p>
+            </div>
+            <button class="button next-button">Continue</button>
+        </div>
+        <!-- Page 5 -->
+        <div class="page5 hidden">
+            <div class="video-wrapper">
+                <!-- Placeholder Image -->
+                
+            </div>
+            <h2>You're my beutiful girl</h2>
+            <ul>
+                
+                <li>You're the only one I want to see me as I truly am.</li>
+                <li>You're my safe place, my reason, my truth — the one I'd give everything.</li>
+            </ul>
+            <button class="button next-button">Continue</button>
+        </div>
+        <!-- Page 6 -->
+        <div class="page6 hidden">
+            <img src="https://media.tenor.com/PHudkrwfKHgAAAAi/kawaii-cute.gif" alt="Cute Sticker" class="Cute Sticker-Image">
+            <p>Whenever I look at you, I see warmth, light, and beauty — the kind that never fades. You're my sunflower, my reason to smile, and the sunshine that makes my world bloom.</p>
+            <button class="button unique-button">Send a virtual hug!</button>
+        </div>
+    </div>
+
+    <script>
+        const container = document.querySelector('.container');
+        const pages = Array.from(container.children).filter(child => child.classList.contains('page1') || child.classList.contains('page2') || child.classList.contains('page3') || child.classList.contains('page4') || child.classList.contains('page5') || child.classList.contains('page6'));
+        let currentPage = 1;
+
+        function showPage(pageNumber) {
+            pages.forEach(page => page.classList.add('hidden'));
+            if (pages[pageNumber - 1]) {
+                pages[pageNumber - 1].classList.remove('hidden');
+            }
+        }
+
+        showPage(currentPage);
+
+        // Page 1: Yes button
+        document.querySelector('.yes-button').addEventListener('click', () => {
+            currentPage = 2;
+            showPage(currentPage);
+        });
+
+        // Page 1: No button
+        document.querySelector('.no-button').addEventListener('click', () => {
+            const yesButton = document.querySelector('.yes-button');
+            const noButton = document.querySelector('.no-button');
+
+            yesButton.style.fontSize = '2em';
+            yesButton.style.padding = '25px 50px';
+            yesButton.textContent = 'YES! PLEASE! 😍';
+            yesButton.style.backgroundColor = '#E8F5E9';
+            yesButton.style.borderColor = '#4CAF50';
+            yesButton.style.color = '#1B5E20';
+            yesButton.style.fontWeight = 'bold';
+            yesButton.style.textDecoration = 'none';
+
+            noButton.style.fontSize = '0.7em';
+            noButton.style.padding = '8px 16px';
+            noButton.textContent = 'No (really?) 🥺';
+            noButton.style.backgroundColor = 'transparent';
+            noButton.style.borderColor = 'transparent';
+            noButton.style.color = '#757575';
+            noButton.style.textDecoration = 'underline';
+            noButton.style.fontWeight = 'normal';
+        });
+
+        // Generic next button
+        document.querySelectorAll('.next-button').forEach(button => {
+            button.addEventListener('click', () => {
+                if (currentPage < pages.length) {
+                    currentPage++;
+                    showPage(currentPage);
+                } else {
+                    // If it's the last page, do nothing (the unique button will handle it)
+                }
+            });
+        });
+
+        // Unique button on the last page
+        document.querySelector('.unique-button').addEventListener('click', () => {
+            alert("Virtual hug sent! 🤗💖 Hope you feel loved!");
+            // You can add more sophisticated actions here, like redirecting to a "thank you" page
+        });
+    </script>
+</body>
+</html>
+
